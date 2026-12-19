@@ -1,0 +1,14 @@
+# Android / Gradle
+.gradle/
+build/
+/local.properties
+/.idea/
+*.iml
+.DS_Store
+/captures/
+
+# Binary wrapper jar is self-bootstrapped by gradlew / CI on first run
+gradle/wrapper/gradle-wrapper.jar
+
+# LibreOffice WebAssembly engine (~250 MB) is fetched at build time by scripts/fetch-libreoffice.sh
+app/src/main/assets/lo/

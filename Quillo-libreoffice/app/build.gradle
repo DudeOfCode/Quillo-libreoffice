@@ -1,0 +1,48 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.quillo.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.quillo.app"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    androidResources {
+        // keep the big engine files stored (not re-compressed): faster build, faster first load
+        noCompress 'wasm', 'data'
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+// LibreOffice WebAssembly engine: fetched into assets/lo/ (not committed: ~250 MB, soffice.wasm > 100 MB)
+tasks.register('fetchLibreOffice', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'bash', 'scripts/fetch-libreoffice.sh'
+}
+tasks.matching { it.name == 'preBuild' }.configureEach { dependsOn 'fetchLibreOffice' }
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.13.1'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.webkit:webkit:1.11.0'
+}
